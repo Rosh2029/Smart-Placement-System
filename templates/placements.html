@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Placement Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>💼 Placement Management</h1>
+    <p>Add, View and Delete Placement Records</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Add New Placement</h2>
+
+<form method="POST">
+
+<input type="text" name="pid" placeholder="Placement ID" required>
+
+<input type="text" name="company" placeholder="Company Name" required>
+
+<input type="text" name="cgpa" placeholder="Required CGPA" required>
+
+<input type="text" name="skill" placeholder="Required Skill" required>
+
+<br><br>
+
+<button type="submit">Add Placement</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h2>Placement Records</h2>
+
+<table>
+
+<tr>
+<th>Placement ID</th>
+<th>Company</th>
+<th>Required CGPA</th>
+<th>Required Skill</th>
+<th>Action</th>
+</tr>
+
+{% for p in placements %}
+
+<tr>
+
+<td>{{p[0]}}</td>
+<td>{{p[1]}}</td>
+<td>{{p[2]}}</td>
+<td>{{p[3]}}</td>
+
+<td>
+
+<form method="POST">
+
+<input type="hidden"
+       name="delete_id"
+       value="{{p[0]}}">
+
+<button class="delete-btn"
+        type="submit">
+Delete
+</button>
+
+</form>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/" class="back">
+← Back to Home
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
